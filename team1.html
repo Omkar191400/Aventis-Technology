@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team &amp; Global Delivery Organization | Aventis Technology</title>
+<meta name="description" content="The leadership, regional delivery managers, product teams and global delivery hubs behind Aventis Technology's Adobe, data and engineering programmes across Asia-Pacific.">
+<link rel="canonical" href="https://www.aventistechnology.com/team1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="%233B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="white"/></svg>'>
+<style>
+/* ---------- Hero ---------- */
+.thero{padding:170px 48px 40px}
+.thero h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,6vw,74px);line-height:1.03;
+          letter-spacing:-.04em;max-width:16ch}
+.thero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.thero .sub{color:var(--muted);font-size:clamp(16px,1.5vw,20px);max-width:60ch;margin-top:26px}
+.thero .legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px}
+.thero .legend span{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted-2);
+  font-family:var(--display);letter-spacing:.02em}
+.thero .legend i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+
+/* ---------- Org tree shell ---------- */
+#orgtree{padding-top:20px}
+.org-tree{position:relative;max-width:1280px;margin:70px auto 0}
+.org-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.org-svg path{fill:none;stroke:rgba(143,178,255,.38);stroke-width:1.75;transition:stroke .4s,stroke-width .4s,opacity .4s}
+.org-svg path.hi{stroke:var(--blue);stroke-width:2.2;opacity:1}
+.org-svg path.dim{opacity:.12}
+.org-svg circle{fill:var(--bg);stroke:rgba(255,255,255,.30);stroke-width:1.5;transition:stroke .4s,fill .4s}
+.org-svg circle.hi{stroke:var(--blue);fill:var(--blue)}
+
+.org-ceo-row{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:26px}
+
+.org-tier{position:relative;z-index:1;margin-bottom:8px}
+.org-tier-label{display:flex;align-items:center;gap:12px;margin:0 0 24px;font-family:var(--display);
+  font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-2)}
+.org-tier-label i{width:8px;height:8px;border-radius:50%;flex:none}
+.org-tier-label b{color:var(--ink);font-weight:700}
+.org-row{display:grid;gap:18px;margin-bottom:70px}
+.org-row[data-cols="5"]{grid-template-columns:repeat(5,1fr)}
+.org-row[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+
+/* ---------- Node card ---------- */
+.org-node{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel-solid);
+  padding:22px 16px 20px;text-align:center;cursor:pointer;user-select:none;
+  transition:border-color .35s,background .35s,transform .4s var(--ease),box-shadow .35s}
+.org-node:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.org-node.hi{border-color:var(--line-strong);background:var(--panel-hover)}
+.org-node.dim{opacity:.38}
+.org-avatar{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em;
+  border:1.5px solid;background:rgba(255,255,255,.04);transition:transform .4s var(--ease)}
+.org-node:hover .org-avatar{transform:scale(1.06)}
+.org-node b{display:block;font-family:var(--display);font-weight:600;font-size:14.5px;letter-spacing:-.008em;
+  color:var(--ink);margin-bottom:4px;line-height:1.28}
+.org-node span{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
+.org-ceo{width:260px;padding:28px 20px 26px}
+.org-ceo .org-avatar{width:76px;height:76px;font-size:19px;margin-bottom:16px}
+.org-ceo b{font-size:18px}
+.org-ceo span{font-size:13px}
+
+/* tier accent colours (subtle, not the loud PPT palette) */
+.t1 .org-avatar{border-color:#8FB2FF;color:#DCE7FF}
+.t2 .org-avatar{border-color:#7BE0C4;color:#DFFBF1}
+.t3 .org-avatar{border-color:#C6AEFF;color:#EFE6FF}
+.t4 .org-avatar{border-color:#FFC98F;color:#FFEBD6}
+.tc .org-avatar{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+.dot-ceo{background:#fff}.dot-t1{background:#8FB2FF}.dot-t2{background:#7BE0C4}
+.dot-t3{background:#C6AEFF}.dot-t4{background:#FFC98F}
+
+.org-note{max-width:1280px;margin:8px auto 0;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted-2);font-size:13.5px;font-style:italic}
+
+@media(max-width:1080px){
+  .org-row[data-cols="5"]{grid-template-columns:repeat(3,1fr)}
+  .org-row[data-cols="4"]{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .org-row[data-cols="5"],.org-row[data-cols="4"]{grid-template-columns:repeat(2,1fr)}
+  .org-node{padding:18px 12px 16px}
+  .org-tree{margin-top:50px}
+  .org-svg{display:none}
+}
+
+/* ---------- Hub belt ---------- */
+#hubs{padding-top:0}
+.hub-belt{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px}
+.hub{border:1px solid var(--line);border-radius:16px;padding:24px 18px;background:rgba(255,255,255,.03);
+  transition:border-color .35s,background .35s,transform .4s var(--ease)}
+.hub:hover{border-color:var(--line-strong);background:rgba(255,255,255,.06);transform:translateY(-3px)}
+.hub .pin{width:8px;height:8px;border-radius:50%;background:#FFC98F;margin-bottom:14px}
+.hub h4{font-family:var(--display);font-weight:600;font-size:15.5px;margin-bottom:6px;letter-spacing:-.01em}
+.hub p{color:var(--muted);font-size:12.5px}
+@media(max-width:1080px){.hub-belt{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.hub-belt{grid-template-columns:1fr 1fr}}
+
+/* ---------- Detail drawer ---------- */
+.org-detail{position:fixed;right:20px;bottom:20px;left:20px;max-width:420px;margin-left:auto;
+  background:var(--panel-hover);border:1px solid var(--line-strong);border-radius:20px;
+  padding:22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transform:translateY(140%);opacity:0;transition:transform .5s var(--ease),opacity .5s;z-index:50}
+.org-detail.show{transform:translateY(0);opacity:1}
+.org-detail .row{display:flex;gap:16px;align-items:center}
+.org-detail .org-avatar{margin:0;flex:none}
+.org-detail b{font-size:16px}
+.org-detail span{font-size:13px}
+.org-detail .close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted-2);
+  font-size:18px;cursor:pointer;line-height:1;padding:4px}
+.org-detail .close:hover{color:var(--ink)}
+@media(max-width:520px){.org-detail{left:14px;right:14px;padding:18px 20px}}
+</style>
+</head>
+<body>
+<canvas id="bg-field" aria-hidden="true"></canvas>
+<nav id="nav">
+  <a class="brand" href="/" aria-label="Aventis Technology home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="#fff"/></svg><span class="wm">Aventis <b>Technology</b></span></a>
+  <button id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="nav-links">
+    <a href="/services">Services</a>
+    <a href="/adobe">Adobe</a>
+    <a href="/case-studies">Work</a>
+    <a href="/team">Team</a>
+    <a href="/blog">Blog</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="/contact">Start a project <span class="arr">&rarr;</span></a>
+  </div>
+</nav>
+
+<header class="thero">
+  <div class="wrap">
+    <div class="sec-tag">Team &amp; Organization</div>
+    <h1>The people running <em>the delivery.</em></h1>
+    <p class="sub">Leadership, regional delivery management, product teams and the global hubs they operate from &mdash; the structure behind every Aventis engagement. Tap a card to see more, or trace a line back to the top.</p>
+    <div class="legend">
+      <span><i style="background:#8FB2FF"></i>Global Leadership</span>
+      <span><i style="background:#7BE0C4"></i>Regional Leadership</span>
+      <span><i style="background:#C6AEFF"></i>Delivery Teams</span>
+      <span><i style="background:#FFC98F"></i>Global Delivery Hubs</span>
+    </div>
+  </div>
+</header>
+
+<section id="orgtree">
+  <div class="wrap">
+    <div class="org-tree" id="org-tree">
+      <svg class="org-svg" id="org-svg"></svg>
+
+      <div class="org-ceo-row">
+        <div class="org-node tc org-ceo" data-id="ceo" data-name="Vamsi Reddy" data-role="CEO &amp; Founder">
+          <!-- Photo placeholder: replace this div with <img src="images/team/vamsi-reddy.jpg" alt="Vamsi Reddy"> when available -->
+          <div class="org-avatar">VR</div>
+          <b>Vamsi Reddy</b>
+          <span>CEO &amp; Founder</span>
+        </div>
+      </div>
+
+      <div class="org-tier" data-tier="1">
+        <div class="org-tier-label"><i class="dot-t1"></i><b>Global Leadership</b></div>
+        <div class="org-row" data-cols="5">
+          <div class="org-node t1" data-id="t1-1" data-parent="ceo" data-name="Praveen Reddy" data-role="CX &amp; Martech Practice Head &mdash; Global">
+            <div class="org-avatar">PR</div><b>Praveen Reddy</b><span>CX &amp; Martech Practice Head &mdash; Global</span>
+          </div>
+          <div class="org-node t1" data-id="t1-2" data-parent="ceo" data-name="Tarun Pannuru" data-role="CX &amp; Martech Practice Head &mdash; SEA">
+            <div class="org-avatar">TP</div><b>Tarun Pannuru</b><span>CX &amp; Martech Practice Head &mdash; SEA</span>
+          </div>
+          <div class="org-node t1" data-id="t1-3" data-parent="ceo" data-name="Ginu Sudhakaran" data-role="Experience Management Practice Head &mdash; Global">
+            <div class="org-avatar">GS</div><b>Ginu Sudhakaran</b><span>Experience Management Practice Head &mdash; Global</span>
+          </div>
+          <div class="org-node t1" data-id="t1-4" data-parent="ceo" data-name="Mansoor Alam" data-role="Data &amp; AI Practice Head">
+            <div class="org-avatar">MA</div><b>Mansoor Alam</b><span>Data &amp; AI Practice Head</span>
+          </div>
+          <div class="org-node t1" data-id="t1-5" data-parent="ceo" data-name="Rohan Mansukhe" data-role="Head of Engineering">
+            <div class="org-avatar">RM</div><b>Rohan Mansukhe</b><span>Head of Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-tier" data-tier="2">
+        <div class="org-tier-label"><i class="dot-t2"></i><b>Regional Leadership</b></div>
+        <div class="org-row" data-cols="5">
+          <div class="org-node t2" data-id="t2-1" data-parent="t1" data-name="Marionne Armand" data-role="Program Director &mdash; Manila">
+            <div class="org-avatar">MA</div><b>Marionne Armand</b><span>Program Director &mdash; Manila</span>
+          </div>
+          <div class="org-node t2" data-id="t2-2" data-parent="t1" data-name="Soumyadip Mitra" data-role="Client Delivery Manager &mdash; Jakarta">
+            <div class="org-avatar">SM</div><b>Soumyadip Mitra</b><span>Client Delivery Manager &mdash; Jakarta</span>
+          </div>
+          <div class="org-node t2" data-id="t2-3" data-parent="t1" data-name="Fendy Mahatma" data-role="Enterprise Architect &mdash; Surabaya">
+            <div class="org-avatar">FM</div><b>Fendy Mahatma</b><span>Enterprise Architect &mdash; Surabaya</span>
+          </div>
+          <div class="org-node t2" data-id="t2-4" data-parent="t1" data-name="Kurt Fatalla" data-role="Client Delivery Manager &mdash; Manila">
+            <div class="org-avatar">KF</div><b>Kurt Fatalla</b><span>Client Delivery Manager &mdash; Manila</span>
+          </div>
+          <div class="org-node t2" data-id="t2-5" data-parent="t1" data-name="Pushpa Ojha" data-role="Service Delivery Manager &mdash; Manila">
+            <div class="org-avatar">PO</div><b>Pushpa Ojha</b><span>Service Delivery Manager &mdash; Manila</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-tier" data-tier="3">
+        <div class="org-tier-label"><i class="dot-t3"></i><b>Delivery Teams</b></div>
+        <div class="org-row" data-cols="4">
+          <div class="org-node t3" data-id="t3-1" data-parent="t2" data-name="Nilesh Batra" data-role="Technical Product Manager &mdash; Prezio">
+            <div class="org-avatar">NB</div><b>Nilesh Batra</b><span>Technical Product Manager &mdash; Prezio</span>
+          </div>
+          <div class="org-node t3" data-id="t3-2" data-parent="t2" data-name="Uzair Ghalib" data-role="Commercial Product Manager &mdash; Prezio">
+            <div class="org-avatar">UG</div><b>Uzair Ghalib</b><span>Commercial Product Manager &mdash; Prezio</span>
+          </div>
+          <div class="org-node t3" data-id="t3-3" data-parent="t2" data-name="Madhurima Jayam" data-role="Head of Finance">
+            <div class="org-avatar">MJ</div><b>Madhurima Jayam</b><span>Head of Finance</span>
+          </div>
+          <div class="org-node t3" data-id="t3-4" data-parent="t2" data-name="Matloob Faiyaz Warsi" data-role="Enterprise Architect">
+            <div class="org-avatar">MW</div><b>Matloob Faiyaz Warsi</b><span>Enterprise Architect</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="hubs">
+  <div class="wrap">
+    <div class="rv">
+      <div class="org-tier-label"><i class="dot-t4"></i><b>Global Delivery Hubs</b></div>
+      <h2 style="max-width:20ch">Five hubs. <em style="font-style:normal;color:transparent;-webkit-text-stroke:1.4px var(--blue)">One delivery standard.</em></h2>
+    </div>
+    <div class="hub-belt rv">
+      <div class="hub"><div class="pin"></div><h4>Pune Delivery Center</h4><p>Lead: Ginu Sudhakaran</p></div>
+      <div class="hub"><div class="pin"></div><h4>Bangalore Delivery Center</h4><p>Lead: Koushik Banerjee</p></div>
+      <div class="hub"><div class="pin"></div><h4>Tirupati Delivery Center</h4><p>Lead: Praveen Reddy</p></div>
+      <div class="hub"><div class="pin"></div><h4>Islamabad Delivery Center</h4><p>Lead: Mansoor Alam</p></div>
+      <div class="hub"><div class="pin"></div><h4>Surabaya Delivery Center</h4><p>Lead: Fendy Mahatma</p></div>
+    </div>
+    <p class="org-note">Ginu, Mansoor, Praveen and Fendy hold dual leadership responsibilities across regional / practice roles and delivery hub leadership.</p>
+  </div>
+</section>
+
+<section class="pcta">
+  <div class="wrap">
+    <h2>Want to work <em>with this team?</em></h2>
+    <p class="lede">Whether you're hiring us or hoping to join us.</p>
+    <div class="cta-btns">
+      <a class="btn ghost" href="/careers">See open roles</a>
+      <a class="btn" href="/contact">Start the conversation <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="org-detail" id="org-detail">
+  <button class="close" id="org-detail-close" aria-label="Close">&#10005;</button>
+  <div class="row">
+    <div class="org-avatar" id="od-avatar">VR</div>
+    <div>
+      <b id="od-name">&nbsp;</b>
+      <span id="od-role">&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var wrap = document.getElementById('org-tree');
+  var svg = document.getElementById('org-svg');
+  if(!wrap || !svg) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var ceo, tiers;
+
+  function centerOf(el, containerRect){
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width/2 - containerRect.left, yTop: r.top - containerRect.top, yBot: r.bottom - containerRect.top };
+  }
+
+  function clearSvg(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }
+
+  function path(d, id){
+    var p = document.createElementNS(NS,'path');
+    p.setAttribute('d', d);
+    if(id) p.setAttribute('data-edge', id);
+    svg.appendChild(p);
+    return p;
+  }
+
+  function build(){
+    if(window.innerWidth <= 640) return; // svg hidden on mobile, skip layout work
+    clearSvg();
+    var cRect = wrap.getBoundingClientRect();
+    ceo = wrap.querySelector('.org-ceo');
+    var ceoC = centerOf(ceo, cRect);
+
+    var tierEls = wrap.querySelectorAll('.org-tier');
+    var prevBusY = ceoC.yBot;
+    var prevTrunkX = ceoC.x;
+
+    tierEls.forEach(function(tierEl){
+      var nodes = tierEl.querySelectorAll('.org-node');
+      if(!nodes.length) return;
+      var first = centerOf(nodes[0], cRect);
+      var busY = first.yTop - 26; // horizontal distribution line sits above the row
+
+      // trunk from previous level down to this tier's bus
+      path('M '+prevTrunkX+' '+prevBusY+' L '+prevTrunkX+' '+busY, 'trunk-'+tierEl.dataset.tier);
+
+      var xs = [];
+      nodes.forEach(function(n){
+        var c = centerOf(n, cRect);
+        xs.push(c.x);
+      });
+      var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+
+      // bus line spanning the row, passing through the trunk x
+      path('M '+minX+' '+busY+' L '+maxX+' '+busY, 'bus-'+tierEl.dataset.tier);
+
+      // drops to each node, tagged with that node's id for hover targeting
+      nodes.forEach(function(n){
+        var c = centerOf(n, cRect);
+        path('M '+c.x+' '+busY+' L '+c.x+' '+c.yTop, 'drop-'+n.dataset.id);
+        var dot = document.createElementNS(NS,'circle');
+        dot.setAttribute('cx', c.x); dot.setAttribute('cy', busY); dot.setAttribute('r', 3);
+        dot.setAttribute('data-node', n.dataset.id);
+        svg.appendChild(dot);
+      });
+
+      prevBusY = Math.max.apply(null, Array.prototype.map.call(nodes, function(n){ return centerOf(n,cRect).yBot; }));
+      prevTrunkX = prevTrunkX; // trunk stays centred under CEO for a clean spine
+    });
+
+    svg.setAttribute('width', cRect.width);
+    svg.setAttribute('height', wrap.scrollHeight);
+  }
+
+  function highlight(nodeId){
+    var all = svg.querySelectorAll('path');
+    if(!nodeId){
+      all.forEach(function(p){ p.classList.remove('hi'); p.classList.remove('dim'); });
+      return;
+    }
+    all.forEach(function(p){ p.classList.add('dim'); p.classList.remove('hi'); });
+    var drop = svg.querySelector('[data-edge="drop-'+nodeId+'"]');
+    if(drop){ drop.classList.remove('dim'); drop.classList.add('hi'); }
+    var dot = svg.querySelector('circle[data-node="'+nodeId+'"]');
+    if(dot){ dot.classList.add('hi'); }
+    // also light the tier's bus + trunk chain up to CEO
+    var tier = wrap.querySelector('[data-id="'+nodeId+'"]').closest('.org-tier');
+    if(tier){
+      var t = tier.dataset.tier;
+      var bus = svg.querySelector('[data-edge="bus-'+t+'"]');
+      var trunk = svg.querySelector('[data-edge="trunk-'+t+'"]');
+      [bus, trunk].forEach(function(p){ if(p){ p.classList.remove('dim'); p.classList.add('hi'); } });
+    }
+  }
+
+  // ---- detail drawer ----
+  var detail = document.getElementById('org-detail');
+  var odAvatar = document.getElementById('od-avatar');
+  var odName = document.getElementById('od-name');
+  var odRole = document.getElementById('od-role');
+  var active = null;
+
+  function openDetail(node){
+    var av = node.querySelector('.org-avatar');
+    odAvatar.textContent = av ? av.textContent : '';
+    odAvatar.className = 'org-avatar ' + (node.className.match(/\bt[1-4c]\b/)||[''])[0];
+    odName.textContent = node.dataset.name || '';
+    odRole.innerHTML = node.dataset.role || '';
+    detail.classList.add('show');
+  }
+  function closeDetail(){
+    detail.classList.remove('show');
+    if(active){ active.classList.remove('hi'); active = null; }
+    highlight(null);
+    wrap.querySelectorAll('.org-node').forEach(function(n){ n.classList.remove('dim'); });
+  }
+  document.getElementById('org-detail-close').addEventListener('click', closeDetail);
+
+  wrap.querySelectorAll('.org-node').forEach(function(n){
+    n.addEventListener('click', function(){
+      if(active === n){ closeDetail(); return; }
+      if(active) active.classList.remove('hi');
+      active = n;
+      n.classList.add('hi');
+      wrap.querySelectorAll('.org-node').forEach(function(other){
+        other.classList.toggle('dim', other !== n);
+      });
+      highlight(n.dataset.id);
+      openDetail(n);
+    });
+  });
+
+  build();
+  var resizeT;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeT);
+    resizeT = setTimeout(build, 180);
+  });
+  window.addEventListener('load', build);
+})();
+</script>
+
+<footer>
+  <div class="foot">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Aventis Technology">
+        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="#fff"/></svg>
+        <span class="wm">Aventis <b>Technology</b></span>
+      </a>
+      <p>Digital experience and engineering partner headquartered in Singapore. An Adobe Digital Experience Partner with delivery depth across data, journeys and digital products for enterprises in Asia-Pacific.</p>
+      <p style="margin-top:14px">Singapore &middot; Jakarta &middot; Manila &middot; Bangalore &middot; Pune &middot; Tirupati &middot; Toronto</p>
+      <div class="trust">
+        <img src="images/soc2-badge.png" alt="AICPA SOC 2 Type II certified" width="38" height="38" loading="lazy">
+        <div>
+          <b>SOC 2 Type II Certified</b>
+          <span>Independently audited security &amp; availability controls.</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="/#practices">Practices</a>
+      <a href="/#approach">Approach</a>
+      <a href="/#platforms">Platforms</a>
+      <a href="/#industries">Industries</a>
+      <a href="/#proof">Proof</a>
+      <a href="/#team">Leadership</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="/services">All services</a>
+      <a href="/adobe">Adobe &amp; AEM</a>
+      <a href="/#services">Capabilities</a>
+      <a href="/#operate">Run &amp; Optimize</a>
+      <a href="/case-studies">Case studies</a>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <a href="/prezio">Prezio</a>
+      <a href="/cx-pulse">CX Pulse</a>
+      <a href="/blog">Blog</a>
+      <a href="/careers">Careers</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="/contact">Contact us</a>
+      <a href="/legal">Legal</a>
+      <a href="/privacy">Privacy Policy</a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/company/aventis-aitechnology/" target="_blank" rel="noopener" aria-label="Aventis Technology on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://medium.com/@vamsi.reddy_43948" target="_blank" rel="noopener" aria-label="Aventis Technology on Medium" title="Medium">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="legal">
+    <span>&copy; 2026 Aventis Technologies Pte. Ltd. Singapore. All rights reserved.</span>
+    <span><a href="/legal" style="color:inherit">Legal</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; Customer experience, engineered at altitude.</span>
+  </div>
+</footer>
+
+<script>
+(function(){"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nav=document.getElementById('nav'),links=document.getElementById('nav-links'),tg=document.getElementById('menu-toggle');
+tg.addEventListener('click',function(){var o=links.classList.toggle('open');tg.textContent=o?'\u2715':'\u2630';tg.setAttribute('aria-expanded',o);});
+links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');tg.textContent='\u2630';});});
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
+document.body.classList.add('ready');
+/* ================= Living background =================
+   Two engines. Switch with <body data-bg="cells"> for the Voronoi
+   field; the default is the identity graph.                       */
+var BG = (document.body.getAttribute('data-bg')||'graph');
+var isSmall = window.innerWidth < 760;
+var heroP = 0, ptrX = -9999, ptrY = -9999;
+var cv = document.getElementById('bg-field');
+window.addEventListener('pointermove',function(e){
+  var r=cv?cv.getBoundingClientRect():null; if(!r) return;
+  ptrX=e.clientX-r.left; ptrY=e.clientY-r.top;
+},{passive:true});
+document.addEventListener('pointerleave',function(){ ptrX=-9999; ptrY=-9999; });
+/* ================= Living field: Voronoi resolution =================
+   Cells drift like segments. Every few seconds a region resolves into
+   individuals, then settles back. Segments to N=1, as a background.   */
+function initCells(){
+var ctx = cv.getContext('2d');
+var W=0,H=0,PAD=0,sites=[],nextBurst=0;
+var seed = 20260815;
+function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return (seed%100000)/100000; }
+function circum(a,b,c){
+  var d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y));
+  if(d<1e-7&&d>-1e-7) return null;
+  var s1=a.x*a.x+a.y*a.y,s2=b.x*b.x+b.y*b.y,s3=c.x*c.x+c.y*c.y;
+  var ux=(s1*(b.y-c.y)+s2*(c.y-a.y)+s3*(a.y-b.y))/d;
+  var uy=(s1*(c.x-b.x)+s2*(a.x-c.x)+s3*(b.x-a.x))/d;
+  return {x:ux,y:uy,r2:(ux-a.x)*(ux-a.x)+(uy-a.y)*(uy-a.y)};
+}
+function build(){
+  var n=sites.length, big=Math.max(W,H)*12;
+  var p=sites.concat([{x:W/2-big,y:H/2-big},{x:W/2+big,y:H/2-big},{x:W/2,y:H/2+big}]);
+  var tris=[{a:n,b:n+1,c:n+2,cc:circum(p[n],p[n+1],p[n+2])}];
+  for(var i=0;i<n;i++){
+    var edges=[];
+    for(var t=tris.length-1;t>=0;t--){
+      var T=tris[t],cc=T.cc;
+      if(!cc){ tris.splice(t,1); continue; }
+      var dx=p[i].x-cc.x, dy=p[i].y-cc.y;
+      if(dx*dx+dy*dy<cc.r2){ edges.push([T.a,T.b],[T.b,T.c],[T.c,T.a]); tris.splice(t,1); }
+    }
+    for(var e=0;e<edges.length;e++){
+      var dup=false;
+      for(var f=0;f<edges.length;f++){
+        if(e!==f&&((edges[e][0]===edges[f][0]&&edges[e][1]===edges[f][1])||(edges[e][0]===edges[f][1]&&edges[e][1]===edges[f][0]))){dup=true;break;}
+      }
+      if(!dup){ var T2={a:edges[e][0],b:edges[e][1],c:i}; T2.cc=circum(p[T2.a],p[T2.b],p[T2.c]); if(T2.cc) tris.push(T2); }
+    }
+  }
+  /* dual: a Voronoi edge joins the circumcentres of two adjacent triangles */
+  var map={},out=[];
+  for(var t2=0;t2<tris.length;t2++){
+    var T3=tris[t2], es=[[T3.a,T3.b],[T3.b,T3.c],[T3.c,T3.a]];
+    for(var q=0;q<3;q++){
+      var i0=es[q][0], i1=es[q][1];
+      if(i0>=n||i1>=n) continue;
+      var k=(i0<i1?i0:i1)+'_'+(i0<i1?i1:i0);
+      (map[k]=map[k]||[]).push(T3.cc);
+      map[k].i0=i0; map[k].i1=i1;
+    }
+  }
+  for(var k2 in map){ var m=map[k2]; if(m.length===2) out.push([m[0],m[1],m.i0,m.i1]); }
+  return out;
+}
+function seedSites(){
+  sites=[]; PAD=Math.max(W,H)*0.20;
+  var n=isSmall?26:48;
+  for(var i=0;i<n;i++) sites.push({
+    x:-PAD+rnd()*(W+2*PAD), y:-PAD+rnd()*(H+2*PAD),
+    vx:(rnd()-.5)*0.13, vy:(rnd()-.5)*0.13, a:1, burst:0 });
+}
+function resize(){
+  var d=Math.min(window.devicePixelRatio||1,2);
+  W=cv.offsetWidth; H=cv.offsetHeight;
+  cv.width=Math.round(W*d); cv.height=Math.round(H*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  seedSites();
+}
+function burst(now){
+  /* one region resolves from a segment into individuals */
+  var bx=W*(0.18+rnd()*0.64), by=H*(0.18+rnd()*0.64);
+  var n=isSmall?8:13;
+  for(var i=0;i<n;i++){
+    var ang=rnd()*6.2832, r=34+rnd()*(isSmall?110:180);
+    sites.push({x:bx+Math.cos(ang)*r, y:by+Math.sin(ang)*r,
+      vx:(rnd()-.5)*0.07, vy:(rnd()-.5)*0.07, a:0, burst:1, born:now, life:5200});
+  }
+  nextBurst = now + 4200 + rnd()*3200;
+}
+function step(now){
+  for(var i=sites.length-1;i>=0;i--){
+    var s=sites[i];
+    s.x+=s.vx; s.y+=s.vy;
+    if(s.x<-PAD)s.x=W+PAD; if(s.x>W+PAD)s.x=-PAD;
+    if(s.y<-PAD)s.y=H+PAD; if(s.y>H+PAD)s.y=-PAD;
+    if(ptrX>-9000){                                  /* cells swell around the pointer */
+      var dx=s.x-ptrX, dy=s.y-ptrY, d2=dx*dx+dy*dy;
+      if(d2<44000&&d2>1){ var f=(1-d2/44000)*0.85, d=Math.sqrt(d2); s.x+=dx/d*f; s.y+=dy/d*f; }
+    }
+    if(s.burst){
+      var age=now-s.born;
+      s.a = age<900 ? age/900 : (age>s.life-900 ? Math.max(0,(s.life-age)/900) : 1);
+      if(age>s.life) sites.splice(i,1);
+    }
+  }
+  if(now>nextBurst) burst(now);
+}
+function draw(){
+  var edges=build();
+  ctx.clearRect(0,0,W,H);
+  /* quiet base mesh first, resolved cells over the top */
+  ctx.lineCap='round';
+  for(var pass=0;pass<2;pass++){
+    ctx.beginPath();
+    var any=false;
+    for(var i=0;i<edges.length;i++){
+      var e=edges[i], s0=sites[e[2]], s1=sites[e[3]];
+      if(!s0||!s1) continue;
+      var hot=(s0.burst||s1.burst)?1:0;
+      if(hot!==pass) continue;
+      ctx.moveTo(e[0].x,e[0].y); ctx.lineTo(e[1].x,e[1].y); any=true;
+    }
+    if(!any) continue;
+    if(pass===0){ ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1; }
+    else{ ctx.strokeStyle='rgba(185,206,255,.42)'; ctx.lineWidth=1.5; }
+    ctx.stroke();
+  }
+  for(var j=0;j<sites.length;j++){
+    var s=sites[j];
+    if(s.x<-20||s.x>W+20||s.y<-20||s.y>H+20) continue;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.burst?2.6:1.8,0,6.2832);
+    ctx.fillStyle = s.burst ? 'rgba(255,255,255,'+(0.75*s.a)+')' : 'rgba(255,255,255,.28)';
+    ctx.fill();
+    if(s.burst&&s.a>0.2){
+      ctx.beginPath(); ctx.arc(s.x,s.y,9+(1-s.a)*10,0,6.2832);
+      ctx.strokeStyle='rgba(185,206,255,'+(0.22*s.a)+')'; ctx.lineWidth=1; ctx.stroke();
+    }
+  }
+}
+resize(); draw();
+window.addEventListener('resize',function(){ isSmall=window.innerWidth<760; resize(); draw(); });
+window.addEventListener('pointermove',function(e){
+  var r=cv.getBoundingClientRect(); ptrX=e.clientX-r.left; ptrY=e.clientY-r.top;
+},{passive:true});
+document.addEventListener('pointerleave',function(){ ptrX=-9999; ptrY=-9999; });
+var frame=0;
+function loop(){
+  frame++;
+  if(!(isSmall&&(frame&1))){ step(performance.now()); draw(); }
+  requestAnimationFrame(loop);
+}
+if(!reduced) requestAnimationFrame(loop);
+}
+function initGraph(){
+var ctx=cv.getContext('2d');
+var W=0,H=0,nodes=[],links=[],pulses=[],nextEvt=0,seed=20260815;
+function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return (seed%100000)/100000; }
+function seedGraph(){
+  nodes=[];links=[];pulses=[];
+  var N=isSmall?30:58, cores=Math.round(N*0.28);
+  for(var i=0;i<N;i++) nodes.push({x:rnd()*W,y:rnd()*H,vx:0,vy:0,
+    core:i<cores, r:i<cores?(4.2+rnd()*1.8):(1.9+rnd()*0.9), a:1});
+  for(var j=cores;j<N;j++) links.push({s:j,t:Math.floor(rnd()*cores),L:70+rnd()*62,a:1});
+  for(var k=0;k<cores;k++) if(rnd()<0.55) links.push({s:k,t:Math.floor(rnd()*cores),L:170+rnd()*95,a:1});
+}
+function resize(){
+  var d=Math.min(window.devicePixelRatio||1,2);
+  W=cv.offsetWidth;H=cv.offsetHeight;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  seedGraph();
+  for(var i=0;i<160;i++) step(0);      /* pre-settle so it never appears mid-explosion */
+}
+/* a new identifier arrives and is stitched onto an existing profile */
+function resolve(now){
+  var cores=[];
+  for(var i=0;i<nodes.length;i++) if(nodes[i].core) cores.push(i);
+  if(!cores.length) return;
+  var hub=cores[Math.floor(rnd()*cores.length)], n=isSmall?2:4;
+  for(var j=0;j<n;j++){
+    var ang=rnd()*6.2832, dist=90+rnd()*70;
+    nodes.push({x:nodes[hub].x+Math.cos(ang)*dist,y:nodes[hub].y+Math.sin(ang)*dist,
+      vx:0,vy:0,core:false,r:2.0+rnd()*0.8,a:0,born:now,life:7000,fresh:true});
+    var li=links.push({s:nodes.length-1,t:hub,L:74+rnd()*46,a:0,fresh:true})-1;
+    pulses.push({link:li,p:0,born:now+j*160});
+  }
+  nextEvt=now+3800+rnd()*3000;
+}
+function step(now){
+  var n=nodes.length,i,j;
+  for(i=0;i<n;i++){
+    for(j=i+1;j<n;j++){
+      var a=nodes[i],b=nodes[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+      if(d2<96100&&d2>0.01){
+        var d=Math.sqrt(d2),f=1150/d2; if(f>0.9)f=0.9;
+        var ux=dx/d*f,uy=dy/d*f;
+        a.vx-=ux;a.vy-=uy;b.vx+=ux;b.vy+=uy;
+      }
+    }
+  }
+  for(var k=0;k<links.length;k++){
+    var l=links[k],p=nodes[l.s],q=nodes[l.t];
+    if(!p||!q) continue;
+    var ex=q.x-p.x,ey=q.y-p.y,ed=Math.sqrt(ex*ex+ey*ey)||0.01;
+    var ef=(ed-l.L)*0.0022,vx=ex/ed*ef,vy=ey/ed*ef;
+    p.vx+=vx;p.vy+=vy;q.vx-=vx;q.vy-=vy;
+  }
+  for(i=0;i<n;i++){
+    var s=nodes[i];
+    s.vx+=(W/2-s.x)*0.00006; s.vy+=(H/2-s.y)*0.00013;
+    if(ptrX>-9000){                                   /* nodes give way to the pointer */
+      var px=s.x-ptrX,py=s.y-ptrY,pd2=px*px+py*py;
+      if(pd2<26000&&pd2>1){ var pd=Math.sqrt(pd2),pf=(1-pd2/26000)*1.5; s.vx+=px/pd*pf; s.vy+=py/pd*pf; }
+    }
+    s.vx*=0.85; s.vy*=0.85; s.x+=s.vx; s.y+=s.vy;
+    if(s.fresh){
+      var age=now-s.born;
+      s.a = age<800?age/800:(age>s.life-900?Math.max(0,(s.life-age)/900):1);
+    }
+  }
+  for(var m=0;m<links.length;m++){ var L2=links[m]; if(L2.fresh){ var na=nodes[L2.s]; L2.a=na?na.a:0; } }
+  for(i=nodes.length-1;i>=0;i--){
+    if(nodes[i].fresh&&now-nodes[i].born>nodes[i].life){
+      nodes.splice(i,1);
+      for(var z=links.length-1;z>=0;z--){
+        if(links[z].s===i||links[z].t===i){ links.splice(z,1); continue; }
+        if(links[z].s>i)links[z].s--; if(links[z].t>i)links[z].t--;
+      }
+      pulses=[];
+    }
+  }
+  for(i=pulses.length-1;i>=0;i--){
+    var pu=pulses[i];
+    if(now<pu.born) continue;
+    pu.p+=0.022; if(pu.p>1) pulses.splice(i,1);
+  }
+  if(now>nextEvt&&now>0) resolve(now);
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.lineCap='round';
+  for(var pass=0;pass<2;pass++){
+    ctx.beginPath(); var any=false;
+    for(var k=0;k<links.length;k++){
+      var l=links[k],p=nodes[l.s],q=nodes[l.t];
+      if(!p||!q) continue;
+      var hot=l.fresh?1:0; if(hot!==pass) continue;
+      ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); any=true;
+    }
+    if(!any) continue;
+    if(pass===0){ ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=1; }
+    else{ ctx.strokeStyle='rgba(185,206,255,.40)'; ctx.lineWidth=1.4; }
+    ctx.stroke();
+  }
+  for(var i=0;i<pulses.length;i++){          /* the stitch travelling down the new edge */
+    var pu=pulses[i],l2=links[pu.link];
+    if(!l2) continue;
+    var a2=nodes[l2.s],b2=nodes[l2.t];
+    if(!a2||!b2) continue;
+    var x=a2.x+(b2.x-a2.x)*pu.p, y=a2.y+(b2.y-a2.y)*pu.p;
+    ctx.beginPath(); ctx.arc(x,y,2.6,0,6.2832);
+    ctx.fillStyle='rgba(232,240,255,'+(1-pu.p*0.6)+')'; ctx.fill();
+  }
+  for(var j=0;j<nodes.length;j++){
+    var s=nodes[j];
+    if(s.x<-40||s.x>W+40||s.y<-40||s.y>H+40) continue;
+    if(s.core){
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r+4.5,0,6.2832);
+      ctx.fillStyle='rgba(143,178,255,.10)'; ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.2832);
+    ctx.fillStyle = s.core ? 'rgba(255,255,255,'+(0.52*s.a)+')' : 'rgba(185,206,255,'+(0.34*s.a)+')';
+    ctx.fill();
+    if(s.core){ ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.stroke(); }
+    if(s.fresh&&s.a>0.25){
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r+5+(1-s.a)*9,0,6.2832);
+      ctx.strokeStyle='rgba(185,206,255,'+(0.30*s.a)+')'; ctx.lineWidth=1; ctx.stroke();
+    }
+  }
+}
+resize(); draw();
+window.addEventListener('resize',function(){ isSmall=window.innerWidth<760; resize(); draw(); });
+var frame=0;
+(function loop(){
+  frame++;
+  if(!(isSmall&&(frame&1))){ step(performance.now()); draw(); }
+  requestAnimationFrame(loop);
+})();
+}
+
+if(cv){ if(BG==='cells') initCells(); else initGraph(); }
+
+
+})();
+</script>
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience and analyze site traffic. Read our <a href="/privacy">Privacy Policy</a> to learn more.</p>
+  <div class="ck-actions">
+    <button type="button" class="btn ghost" id="ck-decline">Decline</button>
+    <button type="button" class="btn" id="ck-accept">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var KEY='aventis-cookie-consent';
+    var saved=localStorage.getItem(KEY);
+    var banner=document.getElementById('cookie-banner');
+    if(!banner) return;
+    if(!saved){
+      setTimeout(function(){ banner.classList.add('show'); }, 900);
+    }
+    function setConsent(v){
+      try{ localStorage.setItem(KEY, v); }catch(e){}
+      banner.classList.remove('show');
+    }
+    var a=document.getElementById('ck-accept'), d=document.getElementById('ck-decline');
+    if(a) a.addEventListener('click', function(){ setConsent('accepted'); });
+    if(d) d.addEventListener('click', function(){ setConsent('declined'); });
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
