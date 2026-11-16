@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers | Join Aventis Technology</title>
+<meta name="description" content="Join Aventis Technology — a digital experience and engineering partner headquartered in Singapore. We hire architects, engineers and consultants who build real things for enterprises across Asia-Pacific.">
+<link rel="canonical" href="https://www.aventistechnology.com/careers">
+<meta name="robots" content="index,follow">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aventistechnology.com/careers">
+<meta property="og:title" content="Careers | Join Aventis Technology">
+<meta property="og:description" content="We hire architects, engineers and consultants who build real things for enterprises across Asia-Pacific. Explore open roles at Aventis Technology.">
+<meta property="og:site_name" content="Aventis Technology">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="%233B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="white"/></svg>'>
+<style>
+/* ---- Hero ---- */
+.crhero{padding:170px 48px 20px}
+.crhero h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,6vw,72px);line-height:1.04;
+           letter-spacing:-.04em;max-width:16ch}
+.crhero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.crhero .sub{color:var(--muted);font-size:clamp(16px,1.5vw,20px);max-width:52ch;margin-top:26px}
+
+/* ---- Values strip ---- */
+.vstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:72px}
+.vcard{border:1px solid var(--line);border-radius:20px;padding:32px 28px;background:var(--panel)}
+.vcard .vi{font-size:28px;margin-bottom:18px}
+.vcard h3{font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:10px}
+.vcard p{color:var(--muted);font-size:14.5px;line-height:1.7}
+
+/* ---- Roles ---- */
+.roles-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.roles-head h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.8vw,36px)}
+.role-count{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.18em;
+            text-transform:uppercase;color:var(--blue)}
+
+.role-card{border:1px solid var(--line);border-radius:20px;padding:32px 36px;background:var(--panel);
+           display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;
+           transition:border-color .2s,background .2s}
+.role-card:hover{border-color:var(--blue);background:var(--panel-solid)}
+.role-card + .role-card{margin-top:14px}
+.role-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px}
+.rtag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+      padding:4px 12px;border-radius:100px;background:rgba(59,102,246,.12);color:var(--blue)}
+.rtag.remote{background:rgba(80,200,140,.10);color:#7EDCB2}
+.role-card h3{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:6px}
+.role-card .rdesc{color:var(--muted);font-size:14.5px;max-width:56ch;line-height:1.65}
+.role-meta{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+.rmeta-chip{font-size:13px;color:var(--muted-2);display:flex;align-items:center;gap:5px}
+.rmeta-chip svg{width:14px;height:14px;flex:none}
+.role-cta .btn{white-space:nowrap}
+
+/* ---- Speculative ---- */
+.spec-box{border:1px solid var(--line);border-radius:20px;padding:40px 44px;
+          display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;margin-top:14px}
+.spec-box h3{font-family:var(--display);font-weight:600;font-size:20px;margin-bottom:8px}
+.spec-box p{color:var(--muted);font-size:15px;max-width:54ch;line-height:1.65}
+
+/* ---- Hiring bar ---- */
+.hiring-bar{margin-top:72px;padding:52px 56px;border:1px solid var(--line-strong);border-radius:24px;
+            background:var(--panel-solid);display:grid;grid-template-columns:1fr auto;
+            align-items:center;gap:40px}
+.hiring-bar h2{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,30px);max-width:26ch;margin-bottom:10px}
+.hiring-bar p{color:var(--muted);font-size:15px;max-width:46ch;line-height:1.65}
+
+@media(max-width:1080px){
+  .vstrip{grid-template-columns:1fr 1fr}
+  .spec-box{grid-template-columns:1fr}
+  .hiring-bar{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  .role-card{grid-template-columns:1fr}
+  .role-cta{display:none}
+}
+@media(max-width:640px){
+  .crhero{padding:130px 20px 10px}
+  .vstrip{grid-template-columns:1fr}
+  .hiring-bar{padding:34px 24px}
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EF3RHDYZ2T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EF3RHDYZ2T');
+</script>
+<!-- JobPosting structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.aventistechnology.com/careers#webpage",
+      "url": "https://www.aventistechnology.com/careers",
+      "name": "Careers | Join Aventis Technology",
+      "description": "Explore open roles at Aventis Technology — engineers, architects and consultants building digital experiences for enterprises in Asia-Pacific.",
+      "isPartOf": { "@id": "https://www.aventistechnology.com/#website" }
+    },
+    {
+      "@type": "JobPosting",
+      "title": "AEM Developer",
+      "description": "Build and optimise Adobe Experience Manager implementations for enterprise clients across Asia-Pacific. You will own component development, OSGi bundles, content architecture and CI/CD pipelines for AEM Cloud Service.",
+      "datePosted": "2026-10-01",
+      "validThrough": "2026-12-31",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": "Aventis Technology",
+        "sameAs": "https://www.aventistechnology.com"
+      },
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bangalore",
+          "addressRegion": "Karnataka",
+          "addressCountry": "IN"
+        }
+      },
+      "applicantLocationRequirements": { "@type": "Country", "name": "India" },
+      "jobLocationType": "TELECOMMUTE",
+      "url": "https://www.aventistechnology.com/careers#aem-developer"
+    },
+    {
+      "@type": "JobPosting",
+      "title": "Customer Data Platform Consultant",
+      "description": "Advise enterprise clients on CDP strategy, data modelling and activation across Adobe Real-Time CDP, Segment and equivalent platforms. You will lead discovery, architecture and delivery from Singapore or remotely.",
+      "datePosted": "2026-10-01",
+      "validThrough": "2026-12-31",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": "Aventis Technology",
+        "sameAs": "https://www.aventistechnology.com"
+      },
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Singapore",
+          "addressCountry": "SG"
+        }
+      },
+      "applicantLocationRequirements": { "@type": "Country", "name": "Singapore" },
+      "url": "https://www.aventistechnology.com/careers#cdp-consultant"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<canvas id="bg-field" aria-hidden="true"></canvas>
+<nav id="nav">
+  <a class="brand" href="/" aria-label="Aventis Technology home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="#fff"/></svg><span class="wm">Aventis <b>Technology</b></span></a>
+  <button id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-links" id="nav-links">
+    <a href="/services">Services</a>
+    <a href="/adobe">Adobe</a>
+    <a href="/case-studies">Work</a>
+    <a href="/team">Team</a>
+    <a href="/#products">Products</a>
+    <a href="/blog">Blog</a>
+    <a href="/team">About</a>
+    <a class="btn" href="/contact">Start a project <span class="arr">&rarr;</span></a>
+  </div>
+</nav>
+
+<header class="crhero">
+  <div class="wrap">
+    <h1>Build what's next. <em>With us.</em></h1>
+    <p class="sub">We're a small, senior team solving hard CX and engineering problems for some of the largest enterprises in Asia-Pacific. If you want to do real work — not manage tickets — you might fit here.</p>
+  </div>
+</header>
+
+<!-- Values strip -->
+<section style="padding-top:56px">
+  <div class="wrap">
+    <div class="vstrip rv">
+      <div class="vcard">
+        <div class="vi">🏗</div>
+        <h3>Practitioners, not passengers</h3>
+        <p>Our architects and leads stay on the engagement. You'll own your deliverables end-to-end — from whiteboard to production — without a layer of intermediaries in between.</p>
+      </div>
+      <div class="vcard">
+        <div class="vi">🌏</div>
+        <h3>Genuine Asia-Pacific depth</h3>
+        <p>We operate across Singapore, Jakarta, Manila, Bangalore, Pune and beyond. Our clients are regional enterprises with real complexity — not sandbox pilots.</p>
+      </div>
+      <div class="vcard">
+        <div class="vi">🔬</div>
+        <h3>Craft that compounds</h3>
+        <p>We invest in the product side — Prezio and CX Pulse — so our engineers work on both client delivery and internal platforms. The skills transfer in both directions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Open roles -->
+<section style="padding-top:80px;padding-bottom:20px" id="open-roles">
+  <div class="wrap">
+    <div class="roles-head rv">
+      <h2>Open roles</h2>
+      <span class="role-count">2 open positions</span>
+    </div>
+
+    <!-- Role 1 -->
+    <div class="role-card rv" id="aem-developer">
+      <div>
+        <div class="role-tag">
+          <span class="rtag">Engineering</span>
+          <span class="rtag remote">Remote-friendly</span>
+        </div>
+        <h3>AEM Developer</h3>
+        <p class="rdesc">Own component development, OSGi bundles and content architecture for Adobe Experience Manager Cloud Service deployments across enterprise client estates in APAC.</p>
+        <div class="role-meta">
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 1 0 8 10.5 4.5 4.5 0 0 0 8 1.5zm0 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor" opacity=".5"/><path d="M8 11.5c-3.6 0-6.5 1.6-6.5 3.5h13c0-1.9-2.9-3.5-6.5-3.5z" fill="currentColor" opacity=".5"/></svg>
+            3–6 years AEM experience
+          </span>
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1a5 5 0 1 0 0 10A5 5 0 0 0 8 1zm0 8.5A3.5 3.5 0 1 1 8 2.5a3.5 3.5 0 0 1 0 7z" fill="currentColor" opacity=".5"/><path d="M14.5 14a6.5 6.5 0 0 0-13 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+            Bangalore / Pune / Remote
+          </span>
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4" opacity=".5"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></svg>
+            Full-time
+          </span>
+        </div>
+      </div>
+      <div class="role-cta">
+        <a class="btn" href="mailto:info@aventistechnology.com.ph?subject=Application%3A%20AEM%20Developer&body=Hi%20team%2C%0A%0AI%20would%20like%20to%20apply%20for%20the%20AEM%20Developer%20role.%0A%0AAbout%20me%3A%0A%0ACV%20attached.">Apply <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- Role 2 -->
+    <div class="role-card rv" id="cdp-consultant">
+      <div>
+        <div class="role-tag">
+          <span class="rtag">Consulting</span>
+          <span class="rtag remote">Remote-friendly</span>
+        </div>
+        <h3>Customer Data Platform Consultant</h3>
+        <p class="rdesc">Lead CDP strategy, data modelling and activation across Adobe Real-Time CDP and equivalent platforms for large enterprise clients across retail, telco and financial services.</p>
+        <div class="role-meta">
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 1 0 8 10.5 4.5 4.5 0 0 0 8 1.5zm0 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor" opacity=".5"/><path d="M8 11.5c-3.6 0-6.5 1.6-6.5 3.5h13c0-1.9-2.9-3.5-6.5-3.5z" fill="currentColor" opacity=".5"/></svg>
+            4–8 years CDP / DMP experience
+          </span>
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1a5 5 0 1 0 0 10A5 5 0 0 0 8 1zm0 8.5A3.5 3.5 0 1 1 8 2.5a3.5 3.5 0 0 1 0 7z" fill="currentColor" opacity=".5"/><path d="M14.5 14a6.5 6.5 0 0 0-13 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+            Singapore / Remote
+          </span>
+          <span class="rmeta-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4" opacity=".5"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></svg>
+            Full-time
+          </span>
+        </div>
+      </div>
+      <div class="role-cta">
+        <a class="btn" href="mailto:info@aventistechnology.com.ph?subject=Application%3A%20CDP%20Consultant&body=Hi%20team%2C%0A%0AI%20would%20like%20to%20apply%20for%20the%20Customer%20Data%20Platform%20Consultant%20role.%0A%0AAbout%20me%3A%0A%0ACV%20attached.">Apply <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- Speculative / evergreen -->
+    <div class="spec-box rv">
+      <div>
+        <h3>Don't see your role?</h3>
+        <p>We hire for specific expertise over job titles. If your background is in Adobe Experience Cloud, digital engineering, CX strategy, or data platforms — and you want to work on enterprise programmes across Asia-Pacific — send us your CV and a line on what you're looking for.</p>
+      </div>
+      <div>
+        <a class="btn ghost" href="mailto:info@aventistechnology.com.ph?subject=Speculative%20application&body=Hi%20team%2C%0A%0AI%27d%20like%20to%20introduce%20myself%20as%20a%20potential%20candidate.%0A%0AAbout%20me%3A%0A%0ACV%20attached.">Send your CV <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Hiring bar -->
+<section style="padding-top:20px;padding-bottom:100px">
+  <div class="wrap">
+    <div class="hiring-bar rv">
+      <div>
+        <h2>We hire for craft, not credentials.</h2>
+        <p>We don't filter by university or years of service. We're looking for people who can hold a room with a client, write code that ships, and make the person next to them sharper. If that's you, we want to hear from you.</p>
+      </div>
+      <div>
+        <a class="btn" href="/contact">Talk to us <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="about">
+      <a class="brand" href="/" aria-label="Aventis Technology">
+        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3B66F6"/><path d="M14 46 L32 16 L50 46 L41 46 L32 30 L28 37 L25 33 Z" fill="#fff"/></svg>
+        <span class="wm">Aventis <b>Technology</b></span>
+      </a>
+      <p>Digital experience and engineering partner headquartered in Singapore. An Adobe Digital Experience Partner with delivery depth across data, journeys and digital products for enterprises in Asia-Pacific.</p>
+      <p style="margin-top:14px">Singapore &middot; Jakarta &middot; Manila &middot; Bangalore &middot; Pune &middot; Tirupati &middot; Toronto</p>
+      <div class="trust">
+        <img src="images/soc2-badge.png" alt="AICPA SOC 2 Type II certified" width="38" height="38" loading="lazy">
+        <div>
+          <b>SOC 2 Type II Certified</b>
+          <span>Independently audited security &amp; availability controls.</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="/#practices">Practices</a>
+      <a href="/#approach">Approach</a>
+      <a href="/#platforms">Platforms</a>
+      <a href="/#industries">Industries</a>
+      <a href="/#proof">Proof</a>
+      <a href="/team">Leadership</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="/services">All services</a>
+      <a href="/adobe">Adobe</a>
+      <a href="/#services">Capabilities</a>
+      <a href="/#operate">Run &amp; Optimize</a>
+      <a href="/case-studies">Case studies</a>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <a href="/prezio">Prezio</a>
+      <a href="/cx-pulse">CX Pulse</a>
+      <a href="/blog">Blog</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="/contact">Contact us</a>
+      <a href="/careers">Careers</a>
+      <a href="/legal">Legal</a>
+      <a href="/privacy">Privacy Policy</a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/company/aventis-aitechnology/" target="_blank" rel="noopener" aria-label="Aventis Technology on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://medium.com/@vamsi.reddy_43948" target="_blank" rel="noopener" aria-label="Aventis Technology on Medium" title="Medium">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="legal">
+    <span>&copy; 2026 Aventis Technologies Pte. Ltd. Singapore. All rights reserved.</span>
+    <span><a href="/legal" style="color:inherit">Legal</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; Customer experience, engineered at altitude.</span>
+  </div>
+</footer>
+
+<script>
+(function(){"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nav=document.getElementById('nav'),links=document.getElementById('nav-links'),tg=document.getElementById('menu-toggle');
+tg.addEventListener('click',function(){var o=links.classList.toggle('open');tg.textContent=o?'✕':'☰';tg.setAttribute('aria-expanded',o);});
+links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');tg.textContent='☰';});});
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
+document.body.classList.add('ready');
+var BG='graph';
+var isSmall=window.innerWidth<760;
+var ptrX=-9999,ptrY=-9999;
+var cv=document.getElementById('bg-field');
+window.addEventListener('pointermove',function(e){var r=cv?cv.getBoundingClientRect():null;if(!r)return;ptrX=e.clientX-r.left;ptrY=e.clientY-r.top;},{passive:true});
+document.addEventListener('pointerleave',function(){ptrX=-9999;ptrY=-9999;});
+function initGraph(){
+var ctx=cv.getContext('2d');
+var W=0,H=0,nodes=[],links=[],pulses=[],nextEvt=0,seed=20260815;
+function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return(seed%100000)/100000;}
+function seedGraph(){nodes=[];links=[];pulses=[];var N=isSmall?30:58,cores=Math.round(N*0.28);for(var i=0;i<N;i++)nodes.push({x:rnd()*W,y:rnd()*H,vx:0,vy:0,core:i<cores,r:i<cores?(4.2+rnd()*1.8):(1.9+rnd()*0.9),a:1});for(var j=cores;j<N;j++)links.push({s:j,t:Math.floor(rnd()*cores),L:70+rnd()*62,a:1});for(var k=0;k<cores;k++)if(rnd()<0.55)links.push({s:k,t:Math.floor(rnd()*cores),L:170+rnd()*95,a:1});}
+function resize(){var d=Math.min(window.devicePixelRatio||1,2);W=cv.offsetWidth;H=cv.offsetHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);seedGraph();for(var i=0;i<160;i++)step(0);}
+function resolve(now){var cores=[];for(var i=0;i<nodes.length;i++)if(nodes[i].core)cores.push(i);if(!cores.length)return;var hub=cores[Math.floor(rnd()*cores.length)],n=isSmall?2:4;for(var j=0;j<n;j++){var ang=rnd()*6.2832,dist=90+rnd()*70;nodes.push({x:nodes[hub].x+Math.cos(ang)*dist,y:nodes[hub].y+Math.sin(ang)*dist,vx:0,vy:0,core:false,r:2.0+rnd()*0.8,a:0,born:now,life:7000,fresh:true});var li=links.push({s:nodes.length-1,t:hub,L:74+rnd()*46,a:0,fresh:true})-1;pulses.push({link:li,p:0,born:now+j*160});}nextEvt=now+3800+rnd()*3000;}
+function step(now){var n=nodes.length,i,j;for(i=0;i<n;i++){for(j=i+1;j<n;j++){var a=nodes[i],b=nodes[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<96100&&d2>0.01){var d=Math.sqrt(d2),f=1150/d2;if(f>0.9)f=0.9;var ux=dx/d*f,uy=dy/d*f;a.vx-=ux;a.vy-=uy;b.vx+=ux;b.vy+=uy;}}}for(var k=0;k<links.length;k++){var l=links[k],p=nodes[l.s],q=nodes[l.t];if(!p||!q)continue;var ex=q.x-p.x,ey=q.y-p.y,ed=Math.sqrt(ex*ex+ey*ey)||0.01;var ef=(ed-l.L)*0.0022,vx=ex/ed*ef,vy=ey/ed*ef;p.vx+=vx;p.vy+=vy;q.vx-=vx;q.vy-=vy;}for(i=0;i<n;i++){var s=nodes[i];s.vx+=(W/2-s.x)*0.00006;s.vy+=(H/2-s.y)*0.00013;if(ptrX>-9000){var px=s.x-ptrX,py=s.y-ptrY,pd2=px*px+py*py;if(pd2<26000&&pd2>1){var pd=Math.sqrt(pd2),pf=(1-pd2/26000)*1.5;s.vx+=px/pd*pf;s.vy+=py/pd*pf;}}s.vx*=0.85;s.vy*=0.85;s.x+=s.vx;s.y+=s.vy;if(s.fresh){var age=now-s.born;s.a=age<800?age/800:(age>s.life-900?Math.max(0,(s.life-age)/900):1);}}for(var m=0;m<links.length;m++){var L2=links[m];if(L2.fresh){var na=nodes[L2.s];L2.a=na?na.a:0;}}for(i=nodes.length-1;i>=0;i--){if(nodes[i].fresh&&now-nodes[i].born>nodes[i].life){nodes.splice(i,1);for(var z=links.length-1;z>=0;z--){if(links[z].s===i||links[z].t===i){links.splice(z,1);continue;}if(links[z].s>i)links[z].s--;if(links[z].t>i)links[z].t--;}pulses=[];}}for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];if(now<pu.born)continue;pu.p+=0.022;if(pu.p>1)pulses.splice(i,1);}if(now>nextEvt&&now>0)resolve(now);}
+function draw(){ctx.clearRect(0,0,W,H);ctx.lineCap='round';for(var pass=0;pass<2;pass++){ctx.beginPath();var any=false;for(var k=0;k<links.length;k++){var l=links[k],p=nodes[l.s],q=nodes[l.t];if(!p||!q)continue;var hot=l.fresh?1:0;if(hot!==pass)continue;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);any=true;}if(!any)continue;if(pass===0){ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=1;}else{ctx.strokeStyle='rgba(185,206,255,.40)';ctx.lineWidth=1.4;}ctx.stroke();}for(var i=0;i<pulses.length;i++){var pu=pulses[i],l2=links[pu.link];if(!l2)continue;var a2=nodes[l2.s],b2=nodes[l2.t];if(!a2||!b2)continue;var x=a2.x+(b2.x-a2.x)*pu.p,y=a2.y+(b2.y-a2.y)*pu.p;ctx.beginPath();ctx.arc(x,y,2.6,0,6.2832);ctx.fillStyle='rgba(232,240,255,'+(1-pu.p*0.6)+')';ctx.fill();}for(var j=0;j<nodes.length;j++){var s=nodes[j];if(s.x<-40||s.x>W+40||s.y<-40||s.y>H+40)continue;if(s.core){ctx.beginPath();ctx.arc(s.x,s.y,s.r+4.5,0,6.2832);ctx.fillStyle='rgba(143,178,255,.10)';ctx.fill();}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.2832);ctx.fillStyle=s.core?'rgba(255,255,255,'+(0.52*s.a)+')':'rgba(185,206,255,'+(0.34*s.a)+')';ctx.fill();if(s.core){ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.30)';ctx.stroke();}if(s.fresh&&s.a>0.25){ctx.beginPath();ctx.arc(s.x,s.y,s.r+5+(1-s.a)*9,0,6.2832);ctx.strokeStyle='rgba(185,206,255,'+(0.30*s.a)+')';ctx.lineWidth=1;ctx.stroke();}}}
+resize();draw();
+window.addEventListener('resize',function(){isSmall=window.innerWidth<760;resize();draw();});
+var frame=0;
+(function loop(){frame++;if(!(isSmall&&(frame&1))){step(performance.now());draw();}requestAnimationFrame(loop);})();
+}
+if(cv)initGraph();
+})();
+</script>
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience and analyze site traffic. Read our <a href="/privacy">Privacy Policy</a> to learn more.</p>
+  <div class="ck-actions">
+    <button type="button" class="btn ghost" id="ck-decline">Decline</button>
+    <button type="button" class="btn" id="ck-accept">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var KEY='aventis-cookie-consent';
+    var saved=localStorage.getItem(KEY);
+    var banner=document.getElementById('cookie-banner');
+    if(!banner) return;
+    if(!saved){
+      setTimeout(function(){ banner.classList.add('show'); }, 900);
+    }
+    function setConsent(v){
+      try{ localStorage.setItem(KEY, v); }catch(e){}
+      banner.classList.remove('show');
+    }
+    var a=document.getElementById('ck-accept'), d=document.getElementById('ck-decline');
+    if(a) a.addEventListener('click', function(){ setConsent('accepted'); });
+    if(d) d.addEventListener('click', function(){ setConsent('declined'); });
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
